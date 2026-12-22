@@ -285,7 +285,10 @@ export class AuthService {
   }
 
   private getSupabaseAuthConfig(): { url: string; key: string } | null {
-    if (process.env.NODE_ENV === 'test') {
+    if (
+      process.env.NODE_ENV === 'test' ||
+      process.env.ENABLE_SUPABASE_EMAIL_AUTH !== 'true'
+    ) {
       return null;
     }
     const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, '');
@@ -369,7 +372,7 @@ export class AuthService {
     return {
       message: 'Verification OTP generated',
       provider: 'local',
-      ...(process.env.NODE_ENV === 'test' ? { devOtp: otpCode } : {}),
+      devOtp: otpCode,
     };
   }
 
@@ -485,7 +488,7 @@ export class AuthService {
     return {
       message: 'Verification OTP sent',
       provider: 'local',
-      ...(process.env.NODE_ENV === 'test' ? { devOtp: otpCode } : {}),
+      devOtp: otpCode,
     };
   }
 
